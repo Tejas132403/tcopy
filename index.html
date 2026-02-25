@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topy - Share Simple</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2.1">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+        <div class="side-text left">
+            <span>K</span>
+            <span>I</span>
+            <span>N</span>
+            <span>G</span>
+        </div>
+
+        <div class="app-container">
+            <nav>
+                <button id="nav-writer" class="active" onclick="switchView('writer')">Writer</button>
+                <button id="nav-reader" onclick="switchView('reader')">Reader</button>
+            </nav>
+
+            <main>
+                <!-- WRITER VIEW -->
+                <section id="view-writer" class="view active">
+                    <div id="share-success" class="success-box" style="display: none;">
+                        <div>
+                            <strong>SUCCESS! Code:</strong>
+                            <span id="display-share-code" class="share-code"></span>
+                        </div>
+                        <span style="font-size: 0.8rem; color: #555;">Valid 1h.</span>
+                    </div>
+
+                    <form id="form-share">
+                        <div class="file-input-wrapper">
+                            <span style="font-weight: 600; font-size: 0.9rem;">Upload a file (Optional):</span>
+                            <label for="file-input" id="file-label">Choose File</label>
+                            <input type="file" id="file-input" name="file">
+                            <span id="file-name" class="file-name-display"></span>
+                        </div>
+
+                        <h2>Share Content</h2>
+                        <textarea id="text-content" name="content" placeholder="Paste your text here..."></textarea>
+
+                        <div id="share-error" class="error-msg"></div>
+
+                        <button type="submit" id="btn-share" class="primary-btn">Share</button>
+                    </form>
+                </section>
+
+                <!-- READER VIEW -->
+                <section id="view-reader" class="view">
+                    <h2>Load Content</h2>
+
+                    <form id="form-load">
+                        <div class="load-input-group">
+                            <input type="number" id="load-code" name="code" placeholder="Enter code" required>
+                            <button type="submit" id="btn-load" class="primary-btn">Load</button>
+                        </div>
+                        <div id="load-error" class="error-msg"></div>
+                    </form>
+
+                    <div id="loaded-content-area" class="loaded-content-area" style="display: none;">
+                        <!-- dynamic content injected here by JS -->
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div class="side-text right">
+            <span>K</span>
+            <span>I</span>
+            <span>N</span>
+            <span>G</span>
+        </div>
+    </div>
+
+    <script src="script.js?v=2.1"></script>
+</body>
+
+</html>
